@@ -4,6 +4,22 @@ Lonelytics is a research and study project from Tampere University exploring the
 
 The app is not a medical device and does not provide diagnoses or treatment recommendations. If you have been feeling unwell or lonely for a long time, please contact healthcare services.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    user([User]) <--> ui[Compose UI<br/>survey, charts, settings]
+
+    subgraph device["On-device Android app"]
+        ui <--> logic[ViewModels<br/>and correlation analysis]
+        logic <--> repository[Data repository]
+        measurements[Android measurements<br/>phone use, calls, steps, Bluetooth] --> repository
+        repository <--> db[(Local Room database)]
+    end
+
+    ui -->|user-initiated export or sharing| csv[CSV file]
+```
+
 ## Features
 
 - Daily loneliness questionnaire and response streak
